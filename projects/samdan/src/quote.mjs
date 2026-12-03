@@ -1,4 +1,4 @@
-import { at, rows, wireDialog } from './dom.mjs';
+import { addOptions, at, rows, wireDialog } from './dom.mjs';
 import { edges, findMaterial, gallery, number, products, shapes } from './catalog.mjs';
 import { surfacePlan } from '../../../master-template/core/source/surface-studio/model.mjs';
 
@@ -21,7 +21,17 @@ export function describeSelection(item) {
   ];
 }
 
-export function mountQuote(getSelection) {
+export function mountPhotoQuote() {
+  const fields = at('quote-form').elements;
+  addOptions(fields.product, Object.entries(products));
+  mountQuote(() => [
+    ['المنتج', products[fields.product.value]],
+    ['المقاسات', 'المقاسات تحتاج تأكيدًا'],
+    ['التركيب', fields.install.checked ? 'مطلوب' : 'غير محدد'],
+  ], { photoOnly: true });
+}
+
+export function mountQuote(getRows, { photoOnly = false } = {}) {
   const form = at('quote-form');
   const dialog = at('quote-dialog');
   const fields = form.elements;
@@ -50,11 +60,12 @@ export function mountQuote(getSelection) {
   for (const key of ['customer', 'city']) {
     fields[key].addEventListener('input', () => fields[key].setCustomValidity(fields[key].value.trim() || !fields[key].value ? '' : 'أدخل قيمة نصية.'));
   }
-  for (const key of ['place', 'attachment']) {
+  for (const key of photoOnly ? ['place'] : ['place', 'attachment']) {
     fields[key].addEventListener('change', () => {
       const file = fields[key].files[0];
       const allowed = /\.(jpe?g|png|webp)$/i.test(file?.name ?? '') || (key === 'attachment' && /\.pdf$/i.test(file?.name ?? ''));
-      fields[key].setCustomValidity(!file || allowed ? '' : 'اختر صورة PNG أو JPEG أو WebP، أو PDF في خانة المخطط.');
+      const error = key === 'place' ? 'اختر صورة PNG أو JPEG أو WebP.' : 'اختر صورة PNG أو JPEG أو WebP أو ملف PDF.';
+      fields[key].setCustomValidity(!file || allowed ? '' : error);
     });
   }
   form.addEventListener('input', () => { at('quote-status').textContent = ''; });
@@ -64,14 +75,14 @@ export function mountQuote(getSelection) {
     if (!form.reportValidity()) return;
     const contactLabel = fields.channel.value === 'email' ? 'البريد الإلكتروني' : 'الجوال';
     snapshot = [
-      ...describeSelection(getSelection()),
-      ['الكمية', number(Number(fields.quantity.value))],
+      ...getRows(),
+      ...(photoOnly ? [] : [['الكمية', number(Number(fields.quantity.value))]]),
       ['المدينة', fields.city.value.trim()],
       ['الاسم', fields.customer.value.trim()],
       [contactLabel, fields.contact.value.trim()],
       ['صورة المكان', fields.place.files[0]?.name ?? 'بدون ملف'],
-      ['المخطط أو المرجع', fields.attachment.files[0]?.name ?? 'بدون ملف'],
-      ...(fields.notes.value.trim() ? [['الملاحظات', fields.notes.value.trim()]] : []),
+      ...(photoOnly ? [] : [['المخطط أو المرجع', fields.attachment.files[0]?.name ?? 'بدون ملف']]),
+      ...(fields.notes?.value.trim() ? [['الملاحظات', fields.notes.value.trim()]] : []),
     ];
     confirmed = false;
     at('quote-review').replaceChildren(rows(snapshot));

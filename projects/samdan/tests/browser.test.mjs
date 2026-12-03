@@ -180,3 +180,59 @@ test('Reduced motion and missing WebGL retain a usable local journey', { timeout
   const response = await page.request.post(base + '/');
   assert.equal(response.status(), 405);
 });
+
+for (const item of cases) {
+  test(`Edge ${item.name}: a place photo can start a quote without dimensions`, { timeout: 35000 }, async (t) => {
+    const browser = await chromium.launch({ channel: 'msedge' });
+    t.after(() => browser.close());
+    const page = await browser.newPage({ ...item, reducedMotion: 'reduce' });
+    const nonRead = [];
+    const outgoing = [];
+    const errors = [];
+    page.on('request', (request) => {
+      if (request.method() !== 'GET') nonRead.push(request.url());
+      if (request.url().startsWith('http') && !request.url().startsWith(base + '/')) outgoing.push(request.url());
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.goto(base);
+    await page.evaluate(() => sessionStorage.setItem('samdan-surface-v1', JSON.stringify({ product: 'counter', length: 377, depth: 63 })));
+    await page.getByRole('link', { name: 'ابدأ بصورة المكان' }).click({ timeout: 5000 });
+    await page.getByRole('heading', { name: 'ابدأ بصورة المكان' }).waitFor();
+    await noHorizontalOverflow(page);
+    const form = page.locator('#quote-form');
+    await form.locator('[name=product]').selectOption('sink');
+    await form.locator('[name=city]').fill('الرياض');
+    await form.locator('[name=install]').check();
+    await form.locator('[name=customer]').fill('عميل اختبار');
+    await form.locator('[name=contact]').fill('0501234567');
+    const submit = form.getByRole('button', { name: /راجع الملخص/ });
+    await submit.click();
+    assert.equal(await page.locator('#quote-dialog').isVisible(), false);
+    const file = form.locator('[name=place]');
+    assert.equal(await file.evaluate((field) => field.validity.valueMissing), true);
+    await file.setInputFiles({ name: 'not-a-photo.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.0') });
+    assert.equal(await file.evaluate((field) => field.validity.customError), true);
+    const pixel = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jQioAAAAASUVORK5CYII=', 'base64');
+    await file.setInputFiles({ name: 'place.png', mimeType: 'image/png', buffer: pixel });
+    await submit.click();
+    await page.locator('#quote-dialog[open]').waitFor();
+    const preview = await page.locator('#quote-review').innerText();
+    assert.match(preview, /المقاسات تحتاج تأكيدًا/);
+    assert.match(preview, /مغسلة/);
+    assert.match(preview, /التركيب\s+مطلوب/);
+    assert.match(preview, /place\.png/);
+    assert.doesNotMatch(preview, /٣٧٧|377|م²|السماكة/);
+    await page.locator('#quote-confirm').click();
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#quote-download').click()]);
+    const text = await readFile(await download.path(), 'utf8');
+    assert.match(text, /المقاسات تحتاج تأكيدًا/);
+    assert.match(text, /place\.png/);
+    assert.doesNotMatch(text, /٣٧٧|377|م²/);
+    assert.deepEqual(nonRead, []);
+    assert.deepEqual(outgoing, []);
+    assert.deepEqual(errors, []);
+    await page.reload();
+    assert.equal(await page.locator('#quote-form [name=place]').inputValue(), '');
+    assert.equal(await page.locator('#quote-form [name=customer]').inputValue(), '');
+  });
+}

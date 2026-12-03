@@ -143,7 +143,7 @@ export function mountStudio(files) {
     if (viewer) viewer.control(event.target.closest('[data-view]')?.dataset.view);
   });
   for (const button of tools.querySelectorAll('button')) button.disabled = true;
-  mountQuote(() => selection);
+  mountQuote(() => describeSelection(selection));
   refresh();
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;

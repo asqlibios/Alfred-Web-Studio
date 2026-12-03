@@ -1,0 +1,19 @@
+<section class="page-intro wrap photo-intro">
+  <p class="eyebrow"><span></span> طلب التسعير</p>
+  <h1>ابدأ بصورة المكان</h1>
+  <p>اختر نوع السطح وأضف صورة واضحة. يظهر في ملخص الطلب أن المقاسات تحتاج تأكيدًا.</p>
+</section>
+<section class="wrap page-body photo-page" aria-label="تجهيز طلب تسعير بصورة المكان">
+  <form id="quote-form" method="post" class="control-panel" aria-label="طلب عرض سعر بصورة المكان">
+    <label>نوع السطح <select name="product" required><option value="">اختر نوع السطح</option></select></label>
+    <label>صورة المكان <input name="place" type="file" required accept="image/jpeg,image/png,image/webp" aria-describedby="photo-hint"></label>
+    <p class="note photo-hint" id="photo-hint">الصورة تبقى على جهازك. يذكر الملخص اسم الملف.</p>
+    <!-- quote-contact -->
+    <label class="photo-install"><input type="checkbox" name="install"> أحتاج التركيب</label>
+    <p class="note">تجهيز الطلب محاكاة محلية.</p>
+    <button class="button" type="submit">راجع الملخص قبل الحفظ <span aria-hidden="true">←</span></button>
+    <p class="result" id="quote-status" role="status"></p>
+  </form>
+  <p class="note photo-switch">عندك المقاسات؟ <a class="text-link" href="studio.html#planner">افتح مخطط السطح</a></p>
+  <!-- quote-dialog -->
+</section>

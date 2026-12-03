@@ -20,6 +20,9 @@ switch (document.body.dataset.page) {
   case 'studio':
     readMedia().then((files) => import('./studio.mjs').then(({ mountStudio }) => mountStudio(files)));
     break;
+  case 'photo':
+    import('./quote.mjs').then(({ mountPhotoQuote }) => mountPhotoQuote());
+    break;
   case 'portfolio':
     readMedia().then((files) => import('./gallery.mjs').then(({ mountGallery }) => mountGallery(files)));
     break;

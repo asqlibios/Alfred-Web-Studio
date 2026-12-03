@@ -21,14 +21,20 @@ const pages = [
   ['materials', 'مكتبة الخامات — سمدان', 'الخامات'],
   ['studio', 'صمّم سطحك — سمدان', 'صمّم سطحك'],
   ['portfolio', 'معرض التطبيقات — سمدان', 'المعرض'],
+  ['photo', 'ابدأ بصورة المكان — سمدان'],
 ];
-const nav = (name) => pages.slice(1).map(([page, , label]) =>
+const nav = (name) => pages.slice(1).filter(([, , label]) => label).map(([page, , label]) =>
   `<a href="${page}.html"${name === page ? ' aria-current="page"' : ''}>${label}</a>`).join('');
 const wordmark = privateFiles.includes('wordmark.png')
   ? '<img src="private/wordmark.png" width="163" height="67" alt="سمدان SAMDAN">'
   : '<strong>سمدان<small lang="en">SAMDAN</small></strong>';
+const [quoteContact, quoteDialog] = await Promise.all(
+  ['quote-contact', 'quote-dialog'].map((name) => readFile(join(root, 'src', `${name}.html`), 'utf8')),
+);
 for (const [page, title] of pages) {
-  const content = await readFile(join(root, 'src', `${page}.html`), 'utf8');
+  const source = await readFile(join(root, 'src', `${page}.html`), 'utf8');
+  const content = source.replace('<!-- quote-contact -->', () => quoteContact.trim())
+    .replace('<!-- quote-dialog -->', () => quoteDialog.trim());
   await writeFile(join(dist, `${page}.html`), `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
