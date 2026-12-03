@@ -1,0 +1,23 @@
+<section class="page-intro wrap">
+  <p class="eyebrow"><span></span> استوديو الأسطح</p>
+  <h1>مكتبة الخامات.</h1>
+  <p>قرّب النقشة، قارن العينات، ثم جرّب إحداها على سطحك. العينات هنا توضيحية.</p>
+</section>
+<section class="wrap page-body" aria-label="تصفح الخامات">
+  <form class="filter-bar" id="material-filters" role="search" aria-label="البحث عن خامة">
+    <label>البحث <input name="query" type="search" placeholder="مثلاً عاجي أو كوارتز"></label>
+    <label>النوع <select name="type"><option value="">جميع الأنواع</option></select></label>
+    <label>اللون <select name="color"><option value="">جميع الألوان</option></select></label>
+    <label>النقشة <select name="pattern"><option value="">جميع النقشات</option></select></label>
+  </form>
+  <p class="note" id="material-count" aria-live="polite"></p>
+  <div class="library-layout">
+    <div class="sample-picker" id="swatches" aria-label="نتائج البحث"></div>
+    <article class="material-view" id="material-view" aria-label="تفاصيل الخامة"></article>
+  </div>
+  <section class="compare-zone" aria-labelledby="compare-title">
+    <div class="section-heading"><h2 id="compare-title">قارن العينات</h2><button class="text-link" id="clear-compare" type="button" hidden>مسح المقارنة</button></div>
+    <div id="compare-list"></div>
+    <p class="note" id="compare-status" aria-live="polite">اختر من عينتين إلى ثلاث عينات للمقارنة.</p>
+  </section>
+</section>
