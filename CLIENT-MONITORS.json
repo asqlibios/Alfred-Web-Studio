@@ -2,5 +2,7 @@
   {"name":"Next Vision — Health","url":"https://next-vision-client-eb2c6c9b.pages.dev/healthz","monitorId":804892649},
   {"name":"Next Vision — Share","url":"https://next-vision-client-eb2c6c9b.pages.dev/share","monitorId":804892636},
   {"name":"Pro Stand Studio — Health","url":"https://pro-stand-studio.pages.dev/healthz","monitorId":804892647},
-  {"name":"Pro Stand Studio — Share","url":"https://pro-stand-studio.pages.dev/share?utm_source=chatgpt.com","monitorId":804892622}
+  {"name":"Pro Stand Studio — Share","url":"https://pro-stand-studio.pages.dev/share?utm_source=chatgpt.com","monitorId":804892622},
+  {"name":"SAMDAN — Health","url":"https://samdan-stone-preview.pages.dev/healthz","monitorId":804893833},
+  {"name":"SAMDAN — Share","url":"https://samdan-stone-preview.pages.dev/share","monitorId":804893837}
 ]
