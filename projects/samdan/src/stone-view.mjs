@@ -1,12 +1,7 @@
 import * as THREE from 'three';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { buildSurface, mountStoneScene, slabGeometry } from '../../../master-template/core/source/surface-studio/scene.mjs';
 import { surfacePlan } from '../../../master-template/core/source/surface-studio/model.mjs';
-import { at, reduced } from './dom.mjs';
 import { findMaterial, texture } from './catalog.mjs';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function loadStone(renderer, materialId, stone) {
   let previous;
@@ -88,75 +83,34 @@ export function mountConfigurator(host, unavailable) {
   };
 }
 
-export function mountHero(files) {
-  const art = at('hero-art');
-  const track = at('hero-track');
-  const host = at('hero-scene');
-  const label = at('hero-stage');
-  const mode = at('hero-mode');
-  const chapter = ['عروق الخامة', 'اللوح الحجري', 'جزيرة مطبخ'];
-  if (files.includes('higgsfield-poster.webp')) {
-    art.style.setProperty('--hero-poster', 'url("private/higgsfield-poster.webp")');
-    art.classList.add('has-poster');
+export function mountHeroScene(host, onLost) {
+  const scene = mountStoneScene(host, { onLost });
+  const stone = new THREE.MeshStandardMaterial({ color: 0xc8b39c, roughness: 0.58 });
+  const shadowStone = new THREE.MeshStandardMaterial({ color: 0x807165, roughness: 0.73 });
+  const cabinet = new THREE.MeshStandardMaterial({ color: 0x332b26, roughness: 0.9 });
+  const clearMap = loadStone(scene, 'ivory-vein', stone);
+  const panels = new THREE.Group();
+  const island = new THREE.Group();
+  const panelPlan = surfacePlan({ length: 132, depth: 221 });
+  const panelGeometry = slabGeometry(panelPlan, 0.055, 'bevel');
+  for (let index = 0; index < 3; index += 1) {
+    const panel = new THREE.Mesh(panelGeometry, index === 1 ? stone : shadowStone);
+    panel.rotation.x = Math.PI / 2;
+    panel.position.set((index - 1) * 0.6, (index - 1) * 0.11, -Math.abs(index - 1) * 0.32);
+    panels.add(panel);
   }
-  const video = files.includes('higgsfield-hero.mp4') ? document.createElement('video') : null;
-  if (video && !reduced.matches) {
-    video.src = 'private/higgsfield-hero.mp4';
-    video.preload = 'metadata';
-    video.muted = true;
-    video.playsInline = true;
-    art.append(video);
-    video.addEventListener('loadedmetadata', () => {
-      art.classList.add('has-film');
-      mode.hidden = !scene;
-      update(stage.progress);
-    });
-    video.addEventListener('error', () => { art.classList.remove('has-film'); mode.hidden = true; video.remove(); });
-  }
-  if (reduced.matches) return;
-  let trigger;
-  let scene;
-  let cleanup = () => {};
-  let pointer = 0;
-  try {
-    scene = mountStoneScene(host, { onLost(event) {
-      event.preventDefault();
-      cleanup();
-      art.classList.remove('is-webgl');
-      mode.hidden = true;
-    } });
-  } catch { /* Keep the still composition and film if available. */ }
-  const stage = { progress: 0 };
-  if (scene) {
-    const stone = new THREE.MeshStandardMaterial({ color: 0xc8b39c, roughness: 0.58 });
-    const shadowStone = new THREE.MeshStandardMaterial({ color: 0x807165, roughness: 0.73 });
-    const cabinet = new THREE.MeshStandardMaterial({ color: 0x332b26, roughness: 0.9 });
-    const clearMap = loadStone(scene, 'ivory-vein', stone);
-    const panels = new THREE.Group();
-    const island = new THREE.Group();
-    const panelPlan = surfacePlan({ length: 132, depth: 221 });
-    const panelGeo = slabGeometry(panelPlan, 0.055, 'bevel');
-    for (let index = 0; index < 3; index += 1) {
-      const panel = new THREE.Mesh(panelGeo, index === 1 ? stone : shadowStone);
-      panel.rotation.x = Math.PI / 2;
-      panel.position.set((index - 1) * 0.6, (index - 1) * 0.11, -Math.abs(index - 1) * 0.32);
-      panels.add(panel);
-    }
-    panels.rotation.y = -0.44;
-    buildSurface(island, { shape: 'island', product: 'island', length: 255, depth: 94, thickness: 40, edge: 'bevel' }, stone, cabinet, cabinet);
-    island.position.y = -0.8;
-    island.rotation.y = -0.40;
-    scene.model.add(panels, island);
-    art.classList.add('is-webgl');
-    const draw = () => {
-      const progress = stage.progress;
-      const approach = Math.min(1, progress / 0.61);
-      const reveal = THREE.MathUtils.smoothstep(approach, 0, 1);
+  buildSurface(island, { shape: 'island', product: 'island', length: 255, depth: 94, thickness: 40, edge: 'bevel' }, stone, cabinet, cabinet);
+  island.position.y = -0.8;
+  island.rotation.y = -0.40;
+  scene.model.add(panels, island);
+
+  return {
+    draw(progress, pointer) {
+      const reveal = THREE.MathUtils.smoothstep(Math.min(1, progress / 0.61), 0, 1);
       panels.visible = progress < 0.74;
-      island.visible = progress >= 0.74;
+      island.visible = !panels.visible;
       if (panels.visible) {
         panels.rotation.y = -0.44 + pointer * 0.11;
-        // Start close enough to see veins while retaining the slab silhouette above the fold.
         scene.camera.position.set(0.46 + reveal * 1.21, 0.52 - reveal * 0.16, 3.62 + reveal * 2.17);
         scene.camera.lookAt(0.02, 0.10, 0);
       } else {
@@ -165,51 +119,13 @@ export function mountHero(files) {
         scene.camera.lookAt(0, -0.22, 0);
       }
       scene.render();
-    };
-    cleanup = () => {
-      scene.dispose();
+    },
+    dispose() {
       clearMap();
-      disposeGeometry(panels);
+      panelGeometry.dispose();
       disposeGeometry(island);
       for (const material of [stone, shadowStone, cabinet]) material.dispose();
-      scene = null;
-    };
-    art.addEventListener('pointermove', (event) => {
-      if (!scene || event.pointerType !== 'mouse') return;
-      const box = art.getBoundingClientRect();
-      pointer = (event.clientX - box.left) / box.width - 0.5;
-      draw();
-    });
-    art.addEventListener('pointerleave', () => { pointer = 0; if (scene) draw(); });
-    stage.draw = draw;
-    draw();
-  }
-  function update(progress) {
-    stage.progress = progress;
-    label.textContent = progress < 0.08 || (progress >= 0.29 && progress < 0.74) ? chapter[1] : progress < 0.29 ? chapter[0] : chapter[2];
-    art.style.setProperty('--stone-progress', progress.toFixed(3));
-    if (scene) stage.draw();
-    if (video && Number.isFinite(video.duration) && video.duration > 0) video.currentTime = progress * (video.duration - 0.03);
-  }
-  mode.addEventListener('click', () => {
-    const enable = mode.getAttribute('aria-pressed') === 'false';
-    mode.setAttribute('aria-pressed', String(enable));
-    art.classList.toggle('show-model', enable);
-  });
-  trigger = ScrollTrigger.create({ trigger: track, start: 'top top', end: 'bottom bottom', onUpdate: ({ progress }) => update(progress) });
-  update(trigger.progress);
-  reduced.addEventListener('change', () => {
-    if (!reduced.matches) return;
-    trigger.kill();
-    if (scene) cleanup();
-    art.classList.remove('is-webgl', 'has-film');
-    video?.remove();
-    mode.hidden = true;
-    label.textContent = chapter[1];
-  });
-  addEventListener('pagehide', (event) => {
-    if (event.persisted) return;
-    trigger.kill();
-    if (scene) cleanup();
-  });
+      scene.dispose();
+    },
+  };
 }

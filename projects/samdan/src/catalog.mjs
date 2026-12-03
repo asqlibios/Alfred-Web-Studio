@@ -27,6 +27,7 @@ export const gallery = [
 ];
 
 export const texture = (id) => `assets/materials/${id}.webp`;
+export const textureThumb = (id, width = 144) => `assets/materials/${id}-${width}.webp`;
 export const findMaterial = (id) => materials.find((item) => item.id === id) ?? materials[0];
 export const number = (value, digits = 0) => new Intl.NumberFormat('ar-SA', { maximumFractionDigits: digits }).format(value);
 

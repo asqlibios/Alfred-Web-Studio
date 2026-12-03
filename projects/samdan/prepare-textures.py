@@ -37,7 +37,11 @@ def stone(name, seed, base_hex, vein_hex, strength, grain=False):
             + np.exp(-branch * 23) * np.clip(0.16 + medium, 0, 0.75)
         ) * strength
     colors = (base[None, None, :] * tone[:, :, None]) * (1 - mineral[:, :, None]) + vein[None, None, :] * mineral[:, :, None]
-    Image.fromarray(np.clip(colors, 0, 255).astype(np.uint8)).save(BASE / f"{name}.webp", quality=88, method=6)
+    image = Image.fromarray(np.clip(colors, 0, 255).astype(np.uint8))
+    image.save(BASE / f"{name}.webp", quality=88, method=6)
+    for width in (144, 480):
+        sample = image.resize((width, width), Image.Resampling.LANCZOS)
+        sample.save(BASE / f"{name}-{width}.webp", quality=80, method=6)
 
 
 stone("ivory-vein", 28, "#ede2d0", "#655443", 0.95)

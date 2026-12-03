@@ -1,5 +1,5 @@
-import { materials, texture } from './catalog.mjs';
-import { at } from './dom.mjs';
+import { materials, textureThumb } from './catalog.mjs';
+import { at, reduced } from './dom.mjs';
 
 const readMedia = () => fetch('media-manifest.json')
   .then((response) => response.ok ? response.json() : [])
@@ -8,11 +8,17 @@ const readMedia = () => fetch('media-manifest.json')
 switch (document.body.dataset.page) {
   case 'index':
     at('home-materials').innerHTML = [materials[0], materials[2], materials[1]].map((item) => `
-      <a href="materials.html?material=${item.id}"><img src="${texture(item.id)}" alt="" loading="lazy"><span><small>${item.type}</small><strong>${item.name}</strong></span><b aria-hidden="true">↖</b></a>`).join('');
+      <a href="materials.html?material=${item.id}"><img src="${textureThumb(item.id, 480)}" alt="" loading="lazy" decoding="async"><span><small>${item.type}</small><strong>${item.name}</strong></span><b aria-hidden="true">↖</b></a>`).join('');
     readMedia().then((files) => {
       import('./gallery.mjs').then(({ homeGallery }) => homeGallery(files));
-      import('./stone-view.mjs').then(({ mountHero }) => mountHero(files)).catch(() => {});
     });
+    function loadHero() {
+      if (reduced.matches) return;
+      reduced.removeEventListener('change', loadHero);
+      import('./hero.mjs').then(({ mountHero }) => mountHero()).catch(() => {});
+    }
+    reduced.addEventListener('change', loadHero);
+    loadHero();
     break;
   case 'materials':
     import('./library.mjs').then(({ mountLibrary }) => mountLibrary());

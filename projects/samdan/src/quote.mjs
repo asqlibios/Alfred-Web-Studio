@@ -24,9 +24,17 @@ export function describeSelection(item) {
 export function mountPhotoQuote() {
   const fields = at('quote-form').elements;
   addOptions(fields.product, Object.entries(products));
+  const dimensions = [
+    ['الطول التقريبي', fields.photoLength],
+    ['العرض التقريبي', fields.photoWidth],
+  ];
+  for (const [, input] of dimensions) {
+    input.addEventListener('invalid', () => { input.closest('details').open = true; });
+  }
   mountQuote(() => [
     ['المنتج', products[fields.product.value]],
     ['المقاسات', 'المقاسات تحتاج تأكيدًا'],
+    ...dimensions.filter(([, input]) => input.value !== '').map(([name, input]) => [name, `${number(input.valueAsNumber, 1)} سم`]),
     ['التركيب', fields.install.checked ? 'مطلوب' : 'غير محدد'],
   ], { photoOnly: true });
 }

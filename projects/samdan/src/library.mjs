@@ -1,4 +1,4 @@
-import { materials, number, texture } from './catalog.mjs';
+import { materials, number, texture, textureThumb } from './catalog.mjs';
 import { addOptions, at, reduced } from './dom.mjs';
 import { mountMaterialLens } from '../../../master-template/core/source/surface-studio/material-lens.mjs';
 
@@ -19,7 +19,7 @@ export function mountLibrary() {
 
   function showComparison(announce = true) {
     compare.innerHTML = materials.filter((item) => selected.has(item.id)).map((item) => `
-      <article><img src="${texture(item.id)}" alt="عينة ${item.name}" loading="lazy">
+      <article><img src="${textureThumb(item.id, 480)}" alt="عينة ${item.name}" loading="lazy" decoding="async">
       <div><h3>${item.name}</h3><p>${item.type} · ${item.color} · ${item.pattern} · ${item.finish}</p>
       <button type="button" class="text-link" data-remove="${item.id}" aria-label="أزل ${item.name} من المقارنة">إزالة</button></div></article>`).join('');
     clear.hidden = selected.size === 0;
@@ -50,7 +50,7 @@ export function mountLibrary() {
     if (!matches.includes(active)) active = matches[0];
     at('material-count').textContent = `${number(matches.length)} من ${number(materials.length)} عينات توضيحية`;
     picker.innerHTML = matches.map((item) => `<button type="button" data-material="${item.id}" aria-pressed="${active === item}">
-      <img src="${texture(item.id)}" alt="" width="72" height="64" loading="lazy"><span><strong>${item.name}</strong><small>${item.type}</small></span></button>`).join('');
+      <img src="${textureThumb(item.id)}" alt="" width="72" height="64" loading="lazy" decoding="async"><span><strong>${item.name}</strong><small>${item.type}</small></span></button>`).join('');
     renderDetail();
   }
   form.addEventListener('submit', (event) => event.preventDefault());

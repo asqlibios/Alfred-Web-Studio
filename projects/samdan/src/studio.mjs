@@ -1,5 +1,5 @@
 import { surfacePlan, cutoutMarkers } from '../../../master-template/core/source/surface-studio/model.mjs';
-import { edges, findMaterial, gallery, materials, normalizeSelection, number, presets, products, shapes, texture } from './catalog.mjs';
+import { edges, findMaterial, gallery, materials, normalizeSelection, number, presets, products, shapes, textureThumb } from './catalog.mjs';
 import { addOptions, at, rows } from './dom.mjs';
 import { describeSelection, mountQuote } from './quote.mjs';
 import { readSelection, saveSelection } from './state.mjs';
@@ -19,7 +19,7 @@ function drawPlan(item) {
     return `<rect class="plan-hole" x="${x + (hole.x - hole.width / 2) * scale}" y="${y + (hole.y - hole.height / 2) * scale}" width="${hole.width * scale}" height="${hole.height * scale}" rx="3"><title>${caption}</title></rect>`;
   }).join('');
   at('plan-drawing').innerHTML = `<svg viewBox="0 0 540 350" role="img" aria-label="${shapes[item.shape]}، ${number(item.length)} في ${number(plan.height)} سنتيمتر">
-    <defs><pattern id="plan-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e2d9cb"/></pattern><pattern id="plan-stone" patternUnits="objectBoundingBox" width="1" height="1"><image href="${texture(item.material)}" width="${width}" height="${height}" preserveAspectRatio="none"/></pattern></defs>
+    <defs><pattern id="plan-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e2d9cb"/></pattern><pattern id="plan-stone" patternUnits="objectBoundingBox" width="1" height="1"><image href="${textureThumb(item.material, 480)}" width="${width}" height="${height}" preserveAspectRatio="none"/></pattern></defs>
     <rect width="540" height="350" fill="url(#plan-grid)"/>
     <polygon points="${polygon}" fill="#ded0ba" stroke="#233c4a" stroke-width="2.5" stroke-linejoin="round"/>
     <polygon points="${polygon}" fill="url(#plan-stone)" opacity=".72"/>
@@ -83,8 +83,8 @@ export function mountStudio(files) {
     }
     const material = findMaterial(item.material);
     if (previousAsset !== item.material) {
-      at('config-swatch').innerHTML = `<img width="62" height="49" alt="" src="${texture(item.material)}"><span><strong>${material.name}</strong><small>${material.type} · ${material.pattern}</small></span>`;
-      stage.style.setProperty('--selected-stone', `url("${texture(item.material)}")`);
+      at('config-swatch').innerHTML = `<img width="62" height="49" alt="" src="${textureThumb(item.material)}"><span><strong>${material.name}</strong><small>${material.type} · ${material.pattern}</small></span>`;
+      stage.style.setProperty('--selected-stone', `url("${textureThumb(item.material, 480)}")`);
       previousAsset = item.material;
     }
     drawPlan(item);

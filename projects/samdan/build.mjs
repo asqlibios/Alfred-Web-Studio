@@ -34,7 +34,12 @@ const [quoteContact, quoteDialog] = await Promise.all(
 for (const [page, title] of pages) {
   const source = await readFile(join(root, 'src', `${page}.html`), 'utf8');
   const content = source.replace('<!-- quote-contact -->', () => quoteContact.trim())
-    .replace('<!-- quote-dialog -->', () => quoteDialog.trim());
+    .replace('<!-- quote-dialog -->', () => quoteDialog.trim())
+    .replace('<!-- hero-film -->', privateFiles.includes('higgsfield-hero.mp4') ? 'private/higgsfield-hero.mp4' : '')
+    .replace('<!-- hero-mobile-film -->', privateFiles.includes('higgsfield-hero-mobile.mp4') ? 'private/higgsfield-hero-mobile.mp4' : '')
+    .replace('<!-- hero-poster -->', privateFiles.includes('higgsfield-poster.webp')
+      ? '<img src="private/higgsfield-poster.webp" alt="" fetchpriority="high" width="1440" height="813">'
+      : '<i></i><i></i><i></i>');
   await writeFile(join(dist, `${page}.html`), `<!doctype html>
 <html lang="ar" dir="rtl">
 <head>

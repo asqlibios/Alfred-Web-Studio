@@ -38,16 +38,22 @@ for (const item of cases) {
     };
 
     await page.goto(base);
-    await page.locator('.is-webgl canvas').waitFor();
     const manifest = await page.request.get(base + '/media-manifest.json').then((response) => response.json());
     if (manifest.includes('higgsfield-hero.mp4')) {
+      await page.locator('#hero-mode').waitFor();
+      assert.equal(await page.locator('#hero-art video').count(), 0);
+      assert.equal(await page.locator('#hero-scene canvas').count(), 0);
+      await page.locator('#hero-mode').click();
+      await page.locator('.is-webgl canvas').waitFor();
+      assert.equal(await page.locator('#hero-mode').getAttribute('aria-pressed'), 'true');
+      await page.locator('#hero-mode').click();
+      assert.equal(await page.locator('#hero-mode').getAttribute('aria-pressed'), 'false');
+      await page.evaluate(() => window.scrollTo(0, document.getElementById('hero-track').offsetHeight - innerHeight + 80));
       await page.locator('.has-film video').waitFor();
       const range = await page.request.get(base + '/private/higgsfield-hero.mp4', { headers: { Range: 'bytes=0-99' } });
       assert.equal(range.status(), 206);
       assert.equal((await range.body()).length, 100);
-      await page.locator('#hero-mode').click();
-      assert.equal(await page.locator('#hero-mode').getAttribute('aria-pressed'), 'true');
-      await page.locator('#hero-mode').click();
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
     await page.evaluate(() => document.fonts.ready);
     await noHorizontalOverflow(page);
@@ -228,6 +234,20 @@ for (const item of cases) {
     assert.match(text, /المقاسات تحتاج تأكيدًا/);
     assert.match(text, /place\.png/);
     assert.doesNotMatch(text, /٣٧٧|377|م²/);
+    await page.keyboard.press('Escape');
+    await page.locator('#photo-measurements summary').click();
+    await form.locator('[name=photoLength]').fill('187');
+    await submit.click();
+    await page.locator('#quote-dialog[open]').waitFor();
+    const partial = await page.locator('#quote-review').innerText();
+    assert.match(partial, /المقاسات تحتاج تأكيدًا/);
+    assert.match(partial, /١٨٧|187/);
+    assert.doesNotMatch(partial, /العرض التقريبي/);
+    await page.keyboard.press('Escape');
+    await form.locator('[name=photoWidth]').fill('72');
+    await submit.click();
+    await page.locator('#quote-dialog[open]').waitFor();
+    assert.match(await page.locator('#quote-review').innerText(), /العرض التقريبي\s+(٧٢|72) سم/);
     assert.deepEqual(nonRead, []);
     assert.deepEqual(outgoing, []);
     assert.deepEqual(errors, []);

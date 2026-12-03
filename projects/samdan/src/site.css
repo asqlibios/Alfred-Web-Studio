@@ -10,6 +10,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 body{margin:0;min-width:280px}
 img,svg,canvas{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -75,17 +76,16 @@ section[id]{scroll-margin-top:1rem}
 .hero-poster i{position:absolute;width:44%;height:83%;border:1px solid #ebd4b077;background:linear-gradient(120deg,#e8c99a10,#18131041),url('assets/materials/ivory-vein.webp') center/cover;box-shadow:16px 20px 35px #01070aa8;transform:skewY(-10deg) scale(calc(1.05 - var(--stone-progress,0) * .15))}
 .hero-poster i:first-child{translate:-27% -7%;filter:brightness(.45)}
 .hero-poster i:last-child{translate:26% 8%;filter:brightness(.62);z-index:-1}
-.hero-art.has-poster .hero-poster{background:var(--hero-poster) center / cover}
-.hero-art.has-poster .hero-poster i{display:none}
-.hero-art.has-poster.has-film:not(.show-model) .hero-poster{visibility:visible;inset:7% 3%}
+.hero-poster img{width:100%;height:100%;object-fit:cover}
+.hero-art.has-film .hero-poster{inset:7% 3%}
 #hero-scene{position:absolute;inset:0;z-index:1}
 #hero-scene canvas{width:100%;height:100%;display:block}
-.is-webgl .hero-poster{visibility:hidden}
+.is-webgl.show-model .hero-poster{visibility:hidden}
 .hero-art video{position:absolute;inset:7% 3%;width:94%;height:86%;object-fit:cover;z-index:2;visibility:hidden}
 .hero-art.has-film:not(.show-model) video{visibility:visible;opacity:clamp(0,calc((var(--stone-progress,0) - .035) * 13),1)}
-.hero-art.is-webgl.has-film:not(.show-model) .hero-poster{opacity:clamp(0,calc((.9 - var(--stone-progress,0)) * 12),1)}
+.hero-art.is-webgl:not(.show-model) .hero-poster{opacity:clamp(0,calc((.9 - var(--stone-progress,0)) * 12),1)}
 .hero-art.is-webgl.has-film:not(.show-model) video{opacity:clamp(0,min(calc((var(--stone-progress,0) - .035) * 13),calc((.9 - var(--stone-progress,0)) * 10)),1)}
-.hero-art.is-webgl.has-film:not(.show-model) #hero-scene{opacity:clamp(0,calc((var(--stone-progress,0) - .76) * 8),1)}
+.hero-art.is-webgl:not(.show-model) #hero-scene{opacity:clamp(0,calc((var(--stone-progress,0) - .76) * 8),1)}
 .hero-figure figcaption{display:flex;justify-content:space-between;gap:1rem;color:#e5d9c5;border-top:1px solid #ffffff45;padding:.72rem .15rem 0;margin-inline:4%;font-size:.83rem}
 .hero-figure figcaption .text-link{font-size:.81rem}
 .scroll-link{position:absolute;bottom:1rem;inset-inline-start:0;display:flex;align-items:center;gap:.6rem;color:#d8cbba;font-size:.84rem}
@@ -192,6 +192,9 @@ input[type=checkbox]{width:1.07rem;height:1.07rem;accent-color:var(--ink)}
 .photo-intro h1{font-size:clamp(2.5rem,6.6vw,5.6rem)}
 .photo-page>.control-panel{max-width:43rem}
 .photo-hint{margin-block-start:-.5rem}
+.photo-measurements{border-block:1px solid var(--line)}
+.photo-measurements summary{cursor:pointer;padding:.7rem 0;font-size:.9rem;font-weight:600}
+.photo-measurements .field-pair{padding-bottom:.8rem}
 .photo-install{display:flex;align-items:center;min-height:44px}
 .photo-switch{margin-block-start:1rem}
 .quote-summary{padding:clamp(.9rem,2vw,1.65rem);background:#ede7db}
