@@ -1,0 +1,262 @@
+{
+  "identity": {
+    "name": "أطلس التجريبية",
+    "wordmark": "ATLAS STUDIO",
+    "initials": "AS",
+    "title": "أطلس | كتالوج تجهيز المساحات",
+    "description": "كتالوج تجريبي للضيافة والعرض والتجهيز."
+  },
+  "sections": {
+    "hero": true,
+    "intro": true,
+    "works": true,
+    "services": true,
+    "assembly": false,
+    "process": false,
+    "contact": true
+  },
+  "mode": "catalog",
+  "palette": {
+    "ink": "#111B20",
+    "paper": "#EDF2F0",
+    "accent": "#85B1AC",
+    "gray": "#777773"
+  },
+  "fonts": {
+    "body": [
+      "fonts/plex-400.woff2",
+      "fonts/plex-500.woff2",
+      "fonts/plex-600.woff2"
+    ],
+    "display": "fonts/plex-600.woff2"
+  },
+  "media": {
+    "hero": "assets/lounge.webp",
+    "heroSmall": "assets/lounge.webp",
+    "film": "assets/hf-transform.mp4",
+    "model": "assets/hero-model.webp",
+    "exploded": "assets/hero-exploded.webp",
+    "blueprint": "assets/hf-blueprint.webp",
+    "cta": "assets/lounge.webp",
+    "filmstrip": "assets/filmstrip.webp",
+    "sample": "assets/stage.webp",
+    "serviceFallback": "assets/hero.webp",
+    "contactFallback": "assets/lounge.webp"
+  },
+  "copy": {
+    "introTitle": "تفاصيل تختارها،\nلمساحة تستقبل ضيوفك.",
+    "introEyebrow": "عن الاستوديو",
+    "introText": "تصفّح أمثلة التجهيز، واختر القطعة التي تناسب مساحتك قبل طلب التسعير.",
+    "sampleLabel": "تفاصيل الكتالوج",
+    "sampleDetail": "الخامات والإضاءة",
+    "ctaEyebrow": "ابدأ مشروعك",
+    "ctaFirst": "جهّز مساحتك",
+    "ctaSecond": "وابدأ",
+    "ctaEmphasis": "باستفسار.",
+    "ctaSecondary": "استفسر عن التوريد",
+    "ctaImageAlt": "تفصيل تصوّري لخامات جلسة استقبال",
+    "ctaImageLabel": "جلسة استقبال",
+    "archiveTitle": "ملف المنتجات",
+    "archiveFolder": "مختارات الكتالوج",
+    "archiveHint": "مختارات توضيحية من كتالوج أطلس",
+    "archiveOpenHint": "اختر ورقة لفتح صفحة المنتج",
+    "heroLabel": "أطلس لتجهيز المساحات",
+    "heroFirst": "مساحات للقاء",
+    "heroSecond": "وتجهيزات للعرض",
+    "heroDescriptionFirst": "استكشف اختيارات التجهيز والضيافة.",
+    "heroDescriptionSecond": "وأرسل استفسارك عبر النموذج التجريبي.",
+    "worksTitle": "كتالوج التجهيزات",
+    "worksLabel": "كتالوج المنتجات",
+    "worksCode": "PRODUCT CATALOG",
+    "servicesTitle": "من الجناح إلى المنصّة",
+    "location": "أطلس · عرض تجريبي",
+    "notice": "شركة افتراضية • المنتجات والصور أمثلة توضيحية",
+    "itemSingular": "المنتج",
+    "itemBadge": "منتج توضيحي",
+    "itemDetail": "استكشف التفاصيل",
+    "detailIdea": "وصف المنتج",
+    "detailScope": "المواصفات",
+    "detailNote": "صورة توضيحية لدراسة تصميم.",
+    "detailAll": "جميع المنتجات",
+    "detailNext": "المنتج التالي",
+    "detailQuote": "استفسر عن المنتج",
+    "showcaseName": "استوديو أطلس",
+    "showcaseCode": "ATLAS",
+    "heroSecondary": "استكشف الكتالوج",
+    "footerWorks": "الكتالوج",
+    "footerServices": "خدماتنا",
+    "footerProcess": "آلية العمل",
+    "introLink": "اكتشف الاستوديو",
+    "heroBadge": "منظور تصوّري",
+    "assemblyTitle": "من المخطط إلى الواقع",
+    "assemblyText": "استكشف تحوّل الجناح من خطوط أولى إلى مساحة متكاملة.",
+    "assemblyBadge": "دراسة جناح توضيحي",
+    "projectionTitle": "تشريح الجناح",
+    "projectionText": "شغّل التجميع، أو اسحب شريط اللقطات لتتوقف عند اتصال الهيكل بالكسوة.",
+    "projectionBadge": "دراسة تركيب توضيحية",
+    "processTitle": "كيف نعمل؟",
+    "processNote": "مسار عمل مقترح لعرض الفكرة.",
+    "referenceLabel": "المنتج المرجعي"
+  },
+  "links": [
+    [
+      "الرئيسية",
+      "#home"
+    ],
+    [
+      "الكتالوج",
+      "#works"
+    ],
+    [
+      "الخدمات",
+      "#services"
+    ],
+    [
+      "الاستفسار",
+      "#contact"
+    ]
+  ],
+  "items": [
+    {
+      "slug": "reception-seating",
+      "name": "جلسة استقبال",
+      "category": "أثاث ضيافة",
+      "image": "lounge",
+      "code": "SEATING",
+      "description": "جلسة لردهة استقبال أو مساحة انتظار.",
+      "scope": "تُحدد التشكيلة والخامات حسب الطلب.",
+      "price": "السعر عند الاستفسار",
+      "quote": "supply",
+      "pins": []
+    },
+    {
+      "slug": "stage-kit",
+      "name": "تجهيز منصة",
+      "category": "تجهيز قاعات",
+      "image": "stage",
+      "code": "STAGE KIT",
+      "description": "خيارات عرض لمنصة مؤتمر أو فعالية.",
+      "scope": "تُحدد الشاشات والمساحة حسب الموقع.",
+      "price": "تسعير حسب المقاس",
+      "quote": "supply",
+      "pins": []
+    }
+  ],
+  "services": [
+    [
+      "الأثاث والضيافة",
+      "خيارات استقبال واستراحة.",
+      "lounge",
+      "supply",
+      "HOSPITALITY",
+      "center"
+    ],
+    [
+      "تجهيز المسارح",
+      "حلول تجهيز المنصات وشاشات العرض.",
+      "stage",
+      "supply",
+      "STAGING",
+      "center"
+    ],
+    [
+      "التنسيق للموقع",
+      "نراجع المساحة وملاءمة القطع.",
+      "foyer",
+      "supply",
+      "PLANNING",
+      "center"
+    ]
+  ],
+  "stages": [
+    [
+      "المخطط",
+      "نحدد المدخل ومسار الزائر وموقع الاستقبال على شبكة واحدة.",
+      "AXONOMETRIC STUDY"
+    ],
+    [
+      "النموذج",
+      "تنفصل طبقات السقف والكسوة لتظهر علاقتها بالهيكل الداخلي.",
+      "EXPLODED ASSEMBLY"
+    ],
+    [
+      "الجناح المكتمل",
+      "تجتمع الكسوة الحجرية والشرائح المعدنية حول مساحة استقبال مفتوحة.",
+      "MATERIAL STUDY"
+    ]
+  ],
+  "processSteps": [
+    [
+      "فهم الاحتياج",
+      "نبدأ باسم المعرض ومساحة الجناح وما تريد أن يفعله الزائر عند دخوله. من هذه التفاصيل نكتب موجز المشروع.",
+      "موجز المشروع",
+      "BRIEF"
+    ],
+    [
+      "التصميم",
+      "نرسم مسار الحركة ونوزّع مناطق العرض والاستقبال. ترى الشكل والخامات في نموذج واضح قبل اعتماد التصميم.",
+      "مخطط ونموذج بصري",
+      "DESIGN"
+    ],
+    [
+      "التصنيع",
+      "نحوّل التصميم المعتمد إلى قطع قابلة للتجميع، ونراجع أبعاد الهيكل والخامات ومواضع الإضاءة في الورشة.",
+      "أجزاء جاهزة للتركيب",
+      "FABRICATION"
+    ],
+    [
+      "التركيب",
+      "نجمع الأجزاء في موقع المعرض، ونختبر الإضاءة والشاشات ونراجع تفاصيل التشطيب قبل تسليم الجناح.",
+      "جناح جاهز للاستقبال",
+      "INSTALLATION"
+    ]
+  ],
+  "processImages": [
+    "hf-blueprint",
+    "hf-exploded",
+    "hf-exploded",
+    "hf-pavilion"
+  ],
+  "processDescriptions": [
+    "نحدد موضع الاستقبال ونقاط الدخول حتى يتطابق توزيع الجناح مع الغرض من المشاركة.",
+    "نراجع علاقة السقف بالشرائح والفراغ قبل تثبيت الخامات.",
+    "توضح الطبقات المفصولة ترتيب الكسوة والإنارة والهيكل أثناء التجميع.",
+    "نراجع خطوط الإضاءة وحواف السقف واتصال الجلسة بمسار الدخول."
+  ],
+  "external": null,
+  "quote": [
+    {
+      "id": "supply",
+      "label": "طلب توريد",
+      "image": "lounge",
+      "intro": "حدد القطعة والكمية والمدينة.",
+      "fields": [
+        {
+          "name": "product",
+          "label": "اسم المنتج"
+        },
+        {
+          "name": "quantity",
+          "label": "الكمية",
+          "format": "integer"
+        },
+        {
+          "name": "deliveryCity",
+          "label": "مدينة التسليم"
+        }
+      ],
+      "services": [
+        "توريد",
+        "تركيب"
+      ]
+    }
+  ],
+  "contactFields": {
+    "company": "اسم الشركة",
+    "contact": "اسم المسؤول عن الطلب",
+    "email": "البريد الإلكتروني",
+    "phone": "رقم الهاتف",
+    "notes": "ملاحظات إضافية",
+    "showNotes": false
+  }
+}

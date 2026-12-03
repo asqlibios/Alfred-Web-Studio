@@ -1,0 +1,30 @@
+{
+  "1440/index.html": {
+    "lcp": 944,
+    "cls": 0.0136,
+    "long": 516,
+    "bytes": 1538736,
+    "draws": 68,
+    "engine": true,
+    "file": "curved-timber-design.webp",
+    "frameDraws": 17
+  },
+  "390/index.html": {
+    "lcp": 672,
+    "cls": 0.0109,
+    "long": 102,
+    "bytes": 815001,
+    "draws": 0,
+    "engine": false,
+    "file": "hero-mobile.webp"
+  },
+  "390/project-curved-timber.html": {
+    "lcp": 444,
+    "cls": 0.1018,
+    "long": 19,
+    "bytes": 707680,
+    "draws": 0,
+    "engine": false,
+    "file": null
+  }
+}

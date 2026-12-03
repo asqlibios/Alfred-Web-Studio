@@ -1,0 +1,2 @@
+GSAP and ScrollTrigger. License referenced by the installed GSAP package.
+https://gsap.com/standard-license/

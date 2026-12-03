@@ -1,0 +1,6 @@
+Aceternity UI Compare — end-product adaptation for this private website.
+Source: https://ui.aceternity.com/registry/compare.json
+Terms: https://ui.aceternity.com/licence
+
+21st.dev Reveal Text by educalvolpz — sourced via the 21st.dev catalog connector for this end product.
+Component: https://21st.dev/@educalvolpz/components/reveal-text

@@ -1,0 +1,40 @@
+{
+  "before": {
+    "1440": {
+      "lcp": 1924,
+      "cls": 0.0,
+      "long": 4260,
+      "bytes": 2139564,
+      "draws": 752,
+      "hero": "hf-pavilion.webp",
+      "pointerDraws": 228
+    },
+    "390": {
+      "lcp": 1652,
+      "cls": 0.0,
+      "long": 251,
+      "bytes": 1269368,
+      "draws": 0,
+      "hero": "hf-pavilion.webp"
+    }
+  },
+  "after": {
+    "1440": {
+      "lcp": 756,
+      "cls": 0.0,
+      "long": 332,
+      "bytes": 2098897,
+      "draws": 68,
+      "hero": "hf-pavilion.webp",
+      "pointerDraws": 29
+    },
+    "390": {
+      "lcp": 836,
+      "cls": 0.0,
+      "long": 7,
+      "bytes": 1081763,
+      "draws": 0,
+      "hero": "hf-pavilion-1200.webp"
+    }
+  }
+}

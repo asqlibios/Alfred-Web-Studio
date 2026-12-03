@@ -1,0 +1,27 @@
+{
+  "name": "next-vision-studio",
+  "version": "1.0.0",
+  "scripts": {
+    "check": "tsc --noEmit --skipLibCheck --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --allowJs studio.jsx BlurFade.tsx BentoGrid.tsx ScrollProgress.tsx",
+    "build": "npm run build:studio && npm run build:hero",
+    "build:studio": "esbuild studio.jsx --bundle --minify --format=iife --jsx=automatic --outfile=../vendor/studio.js",
+    "build:hero": "esbuild hero-engine.js --bundle --minify --format=iife --global-name=NVHeroEngine --outfile=../vendor/hero-engine.js"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "embla-carousel": "^8.6.0",
+    "esbuild": "^0.28.2",
+    "gsap": "^3.15.1",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
