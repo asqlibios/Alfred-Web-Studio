@@ -1,6 +1,11 @@
 import { materials, textureThumb } from './catalog.mjs';
 import { at, reduced } from './dom.mjs';
 
+const header = document.querySelector('.header');
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+}).observe(header);
+
 const readMedia = () => fetch('media-manifest.json')
   .then((response) => response.ok ? response.json() : [])
   .catch(() => []);

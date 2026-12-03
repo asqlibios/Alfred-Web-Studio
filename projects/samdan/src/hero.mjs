@@ -11,6 +11,7 @@ export function mountHero() {
   const label = at('hero-stage');
   const mode = at('hero-mode');
   const status = at('hero-status');
+  const header = document.querySelector('.header');
   let trigger;
   let scene;
   let loadingScene = false;
@@ -123,7 +124,12 @@ export function mountHero() {
     if (reduced.matches) { stop(); return; }
     if (trigger) return;
     mode.hidden = false;
-    trigger = ScrollTrigger.create({ trigger: track, start: 'top top', end: 'bottom bottom', onUpdate: ({ progress: value }) => update(value) });
+    trigger = ScrollTrigger.create({
+      trigger: track,
+      start: () => `top ${header.getBoundingClientRect().height}px`,
+      end: 'bottom bottom',
+      onUpdate: ({ progress: value }) => update(value),
+    });
     update(trigger.progress);
   }
 

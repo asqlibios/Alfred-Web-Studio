@@ -13,6 +13,22 @@ const cases = [
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 ];
 
+test('Edge keeps the shared header above anchor destinations on desktop and mobile', { timeout: 30000 }, async (t) => {
+  const browser = await chromium.launch({ channel: 'msedge' });
+  t.after(() => browser.close());
+  for (const { name, ...options } of cases) {
+    const page = await browser.newPage({ ...options, reducedMotion: 'reduce' });
+    await page.goto(base);
+    await page.locator('.header-cta').click();
+    await page.waitForURL('**/studio.html#quote');
+    const top = await page.locator('.header').evaluate((header) => header.getBoundingClientRect().top);
+    assert.equal(top, 0, `${name}: header should stay at the viewport top`);
+    assert.ok(await page.locator('#quote-title').evaluate((title) =>
+      title.getBoundingClientRect().top >= document.querySelector('.header').getBoundingClientRect().bottom));
+    await page.close();
+  }
+});
+
 async function noHorizontalOverflow(page) {
   const { content, viewport } = await page.evaluate(() => ({
     content: document.documentElement.scrollWidth,
